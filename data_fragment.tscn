@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d2yax4dcnoqt2"]
+
+[ext_resource type="Script" uid="uid://dlbmmkptmqtwj" path="res://data_fragment.gd" id="1_06j7i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7adja"]
+size = Vector2(4, 4)
+
+[node name="DataFragment" type="Area2D" unique_id=1176945504]
+script = ExtResource("1_06j7i")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=576452296]
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1428900242]
+shape = SubResource("RectangleShape2D_7adja")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

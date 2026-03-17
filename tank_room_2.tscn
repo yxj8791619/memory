@@ -1,0 +1,68 @@
+[gd_scene format=4 uid="uid://corbunfm3guoy"]
+
+[ext_resource type="PackedScene" uid="uid://b8wht5d0alljh" path="res://player_tank.tscn" id="1_g73rq"]
+[ext_resource type="TileSet" uid="uid://mxl7elujex4b" path="res://main_tileset.tres" id="2_hcn3t"]
+[ext_resource type="PackedScene" uid="uid://bmicp546nqilp" path="res://door.tscn" id="5_hcn3t"]
+[ext_resource type="PackedScene" uid="uid://cld42h4f5qomw" path="res://portal.tscn" id="5_i80mb"]
+[ext_resource type="PackedScene" uid="uid://deoobvkyh7d2j" path="res://switch.tscn" id="6_bkgfh"]
+[ext_resource type="PackedScene" uid="uid://cmiqu1qhbq3bc" path="res://glitch_trail.tscn" id="7_bkgfh"]
+
+[sub_resource type="Environment" id="Environment_vk86k"]
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.2
+
+[node name="TankLevel2" type="Node2D" unique_id=261400989]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1074881084]
+custom_minimum_size = Vector2(16, 16)
+offset_right = 340.0
+offset_bottom = 240.0
+color = Color(0.5459727, 0.5578266, 0.5341589, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayerTank" parent="." unique_id=704796926 instance=ExtResource("1_g73rq")]
+position = Vector2(8, 232)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1369492803]
+z_index = 10
+tile_map_data = PackedByteArray("AAAgAAAAAgAAAAAAAAAgAAEAAgAAAAAAAAAgAAIAAgAAAAAAAAAgAAMAAgAAAAAAAAAgAAQAAgAAAAAAAAAgAAUAAgAAAAAAAAAgAAYAAgAAAAAAAAAgAAcAAgAAAAAAAAAgAAgAAgAAAAAAAAAgAAkAAgAAAAAAAAAgAAoAAgAAAAAAAAAgAAsAAgAAAAAAAAAgAAwAAgAAAAAAAAAgAA0AAgAAAAAAAAAgAA4AAgAAAAAAAAAgAA8AAgAAAAAAAAAgABAAAgAAAAAAAAAgABEAAgAAAAAAAAAgABIAAgAAAAAAAAAgABMAAgAAAAAAAAAgABcAAgAAAAAAAAAgABYAAgAAAAAAAAAgABQAAgAAAAAAAAAgABUAAgAAAAAAAAAgABgAAgAAAAAAAAAgABkAAgAAAAAAAAAgABoAAgAAAAAAAAAgABsAAgAAAAAAAAAgABwAAgAAAAAAAAAgAB0AAgAAAAAAAAALAAAAAgAAAAAAAAALAAEAAgAAAAAAAAALAAIAAgAAAAAAAAALAAMAAgAAAAAAAAALAAQAAgAAAAAAAAALAAUAAgAAAAAAAAALAAYAAgAAAAAAAAALAAcAAgAAAAAAAAALAAgAAgAAAAAAAAALAAkAAgAAAAAAAAALAAoAAgAAAAAAAAALAAsAAgAAAAAAAAALAAwAAgAAAAAAAAALAA0AAgAAAAAAAAALAA4AAgAAAAAAAAALAA8AAgAAAAAAAAALABAAAgAAAAAAAAALABEAAgAAAAAAAAALABIAAgAAAAAAAAALABMAAgAAAAAAAAALABQAAgAAAAAAAAALABUAAgAAAAAAAAALABYAAgAAAAAAAAALABcAAgAAAAAAAAALABgAAgAAAAAAAAALABkAAgAAAAAAAAATABYAAwAAAAAAAAAVABYAAwAAAAAAAAAUABYAAwAAAAAAAAAUABcAAwAAAAAAAAAVABcAAwAAAAAAAAAWABYAAwAAAAAAAAAWABcAAwAAAAAAAAATABcAAwAAAAAAAAATABUAAwAAAAAAAAAUABUAAwAAAAAAAAAVABUAAwAAAAAAAAAWABUAAwAAAAAAAAAEABMABAAAAAAAAAAEABQABAAAAAAAAAAEAAUABAAAAAAAAAAEAAYABAAAAAAAAAAEAAcABAAAAAAAAAAEAAgABAAAAAAAAAAEAAkABAAAAAAAAAAEAAoABAAAAAAAAAAEAAsABAAAAAAAAAAEAAwABAAAAAAAAAAEAA0ABAAAAAAAAAAEAA4ABAAAAAAAAAAEAA8ABAAAAAAAAAAEABAABAAAAAAAAAAEABEABAAAAAAAAAAEABIABAAAAAAAAAAEABUABAAAAAAAAAAEABYABAAAAAAAAAAEABcABAAAAAAAAAAEABgABAAAAAAAAAAEABkABAAAAAAAAAAEABoABAAAAAAAAAAEABsABAAAAAAAAAAEABwABAAAAAAAAAAEAB0ABAAAAAAAAAA=")
+tile_set = ExtResource("2_hcn3t")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1192614952]
+environment = SubResource("Environment_vk86k")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1574153120 groups=["spawn_points"]]
+position = Vector2(8, 8)
+
+[node name="Marker2D2" type="Marker2D" parent="." unique_id=596959395 groups=["spawn_points"]]
+position = Vector2(128, 9)
+
+[node name="Marker2D3" type="Marker2D" parent="." unique_id=1115626023 groups=["spawn_points"]]
+position = Vector2(248, 8)
+
+[node name="PortalSpawn" parent="." unique_id=1606669761 instance=ExtResource("5_i80mb")]
+position = Vector2(218, 205)
+
+[node name="Door" parent="." unique_id=492624606 instance=ExtResource("5_hcn3t")]
+position = Vector2(35, 17)
+
+[node name="Switch" parent="." unique_id=1698083760 node_paths=PackedStringArray("target_door") instance=ExtResource("6_bkgfh")]
+position = Vector2(80, 17)
+target_door = NodePath("../Door")
+
+[node name="GlitchTrail" parent="." unique_id=757553987 instance=ExtResource("7_bkgfh")]
+position = Vector2(15, 190)
+is_permanent = true
+
+[node name="GlitchTrail2" parent="." unique_id=1400634073 instance=ExtResource("7_bkgfh")]
+position = Vector2(16, 152)
+is_permanent = true
+
+[node name="GlitchTrail3" parent="." unique_id=113715622 instance=ExtResource("7_bkgfh")]
+position = Vector2(16, 112)
+is_permanent = true
+
+[node name="GlitchTrail4" parent="." unique_id=1909391394 instance=ExtResource("7_bkgfh")]
+position = Vector2(18, 80)
+is_permanent = true

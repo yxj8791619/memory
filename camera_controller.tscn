@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://c8bn06wycutor"]
+
+[node name="CameraController" type="Camera2D" unique_id=1229358642]
+position_smoothing_enabled = true

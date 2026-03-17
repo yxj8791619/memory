@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bmicp546nqilp"]
+
+[ext_resource type="Script" uid="uid://cwi7c0r5iymlh" path="res://door.gd" id="1_ba8gm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v6xrn"]
+size = Vector2(16, 16)
+
+[node name="Door" type="StaticBody2D" unique_id=492624606 groups=["anti_dash", "door"]]
+script = ExtResource("1_ba8gm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1584366264]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0.60933006, 0.6093301, 0.60933006, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=871751315]
+shape = SubResource("RectangleShape2D_v6xrn")

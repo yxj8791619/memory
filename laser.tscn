@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cxsh6cxxttj6c"]
+
+[ext_resource type="Script" uid="uid://cbenh2qwmqf1k" path="res://laser.gd" id="1_fn5yt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6vqwg"]
+size = Vector2(4, 16)
+
+[node name="Laser" type="Area2D" unique_id=1877222204]
+script = ExtResource("1_fn5yt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=555880473]
+offset_left = -2.0
+offset_top = -8.0
+offset_right = 2.0
+offset_bottom = 8.0
+color = Color(0.77587247, 0.48931098, 0.974531, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=330738943]
+shape = SubResource("RectangleShape2D_6vqwg")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

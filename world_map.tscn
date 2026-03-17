@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://ceqr13ynpdofq"]
+
+[ext_resource type="Texture2D" uid="uid://bcjgwnwa7s4b3" path="res://world_map.png" id="1_r63r8"]
+[ext_resource type="Script" uid="uid://cux36kf8ler23" path="res://world_map.gd" id="2_script"]
+[ext_resource type="Shader" uid="uid://r31lx4ngk7hw" path="res://main_menu.gdshader" id="3_4ojr4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vv781"]
+shader = ExtResource("3_4ojr4")
+
+[node name="WorldMap" type="Control" unique_id=107912116]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_script")
+
+[node name="Background" type="TextureRect" parent="." unique_id=306171487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_r63r8")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Node_Disk" type="Button" parent="." unique_id=2097990813]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 156.0
+offset_right = 105.0
+offset_bottom = 188.0
+text = "[C:\\ 磁盘区]"
+
+[node name="Node_CPU" type="Button" parent="." unique_id=1645157233]
+layout_mode = 0
+offset_left = 129.0
+offset_top = 103.0
+offset_right = 216.0
+offset_bottom = 135.0
+disabled = true
+text = "[CPU 核心]"
+
+[node name="Node_GPU" type="Button" parent="." unique_id=718695625]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 154.0
+offset_right = 314.0
+offset_bottom = 186.0
+disabled = true
+text = "[GPU区]"
+
+[node name="Node_RAM" type="Button" parent="." unique_id=1056137899]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 46.0
+offset_right = 135.0
+offset_bottom = 78.0
+disabled = true
+text = "[RAM区]"
+
+[node name="FadeRect" type="ColorRect" parent="." unique_id=1761995177]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="DialogBox" type="ColorRect" parent="." unique_id=520552616]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 200.0
+offset_right = 339.0
+offset_bottom = 240.0
+color = Color(0, 0, 0, 1)
+
+[node name="DialogText" type="RichTextLabel" parent="DialogBox" unique_id=1271424172]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+
+[node name="CRTEffect" type="ColorRect" parent="." unique_id=803597262]
+material = SubResource("ShaderMaterial_vv781")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

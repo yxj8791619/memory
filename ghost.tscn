@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://wmi2ce2xhi0e"]
+
+[ext_resource type="Script" uid="uid://u64a6txx5wq" path="res://ghost.gd" id="1_v5pp4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0tr3y"]
+size = Vector2(15, 15)
+
+[node name="Ghost" type="CharacterBody2D" unique_id=365133978]
+script = ExtResource("1_v5pp4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1993090474]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=687559000]
+shape = SubResource("RectangleShape2D_0tr3y")

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dbj5tuxg1hhda"]
+
+[ext_resource type="Script" uid="uid://dpr0r2ynga65r" path="res://power_pill.gd" id="1_a1rcf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhqj5"]
+size = Vector2(8, 8)
+
+[node name="PowerPill" type="Area2D" unique_id=1714066036]
+script = ExtResource("1_a1rcf")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=682508369]
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+color = Color(1, 1, 0.2716998, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1845169142]
+shape = SubResource("RectangleShape2D_fhqj5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bmee7qsyth3oc"]
+
+[ext_resource type="Script" uid="uid://bs7hqnwd7icm7" path="res://mbr_core.gd" id="1_jf0rh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mgvtj"]
+size = Vector2(16, 16)
+
+[node name="MBR_Core" type="StaticBody2D" unique_id=787800084]
+script = ExtResource("1_jf0rh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=676834563]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+color = Color(0.70229524, 0.63380545, 7.70092e-07, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1435658801]
+shape = SubResource("RectangleShape2D_mgvtj")

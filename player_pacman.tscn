@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dirkl5361v122"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5embc"]
+size = Vector2(14, 14)
+
+[node name="PlayerPacman" type="CharacterBody2D" unique_id=874718955]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=405676905]
+offset_left = -7.0
+offset_top = -7.0
+offset_right = 7.0
+offset_bottom = 7.0
+color = Color(0.76478773, 0.82010454, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2030679881]
+shape = SubResource("RectangleShape2D_5embc")

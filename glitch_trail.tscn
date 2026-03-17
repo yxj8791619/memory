@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cmiqu1qhbq3bc"]
+
+[ext_resource type="Script" uid="uid://dfx7vwax5nurk" path="res://glitch_trail.gd" id="1_xn1mo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jao4r"]
+size = Vector2(8, 8)
+
+[node name="GlitchTrail" type="Area2D" unique_id=757553987]
+script = ExtResource("1_xn1mo")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=106372949]
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+color = Color(0.7022683, 0.0003737834, 0.7022629, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=157552699]
+shape = SubResource("RectangleShape2D_jao4r")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

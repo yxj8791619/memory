@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dslfn4j6d2qrq"]
+
+[ext_resource type="Script" uid="uid://dspqrrklgyvlu" path="res://enemy_tank.gd" id="1_rypu6"]
+[ext_resource type="PackedScene" uid="uid://ctgrddudclt3c" path="res://bullet.tscn" id="2_dpkcn"]
+[ext_resource type="PackedScene" uid="uid://c0ygo0qkojjhj" path="res://item.tscn" id="3_tmyej"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_tmyej"]
+load_path = "res://.godot/imported/enemy_tank_1.png-40fc41b81a3a74a85b52f1e2056faf73.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ulso3"]
+load_path = "res://.godot/imported/enemy_tank_2.png-c6f9ee59cfc88f8fe69fb9bafa0fafab.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lsgd5"]
+load_path = "res://.godot/imported/enemy_tank_3.png-3ad8bd6f173855746ca1a39a632b949a.ctex"
+
+[sub_resource type="Gradient" id="Gradient_bx5ho"]
+offsets = PackedFloat32Array(0.5221675)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rypu6"]
+gradient = SubResource("Gradient_bx5ho")
+width = 16
+height = 16
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dpkcn"]
+size = Vector2(15, 15)
+
+[node name="EnemyTank" type="CharacterBody2D" unique_id=2072555417 groups=["enemies"]]
+script = ExtResource("1_rypu6")
+bullet_scene = ExtResource("2_dpkcn")
+item_scene = ExtResource("3_tmyej")
+tex_normal = SubResource("CompressedTexture2D_tmyej")
+tex_fast = SubResource("CompressedTexture2D_ulso3")
+tex_heavy = SubResource("CompressedTexture2D_lsgd5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=148018841]
+texture = SubResource("GradientTexture2D_rypu6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1618626391]
+shape = SubResource("RectangleShape2D_dpkcn")

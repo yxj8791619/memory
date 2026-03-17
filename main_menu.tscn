@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dby2r8mp0ah7a"]
+
+[ext_resource type="Texture2D" uid="uid://caqw83reoui3" path="res://background.png" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://vt5mbdvi1pye" path="res://main_menu.gd" id="1_jix8l"]
+[ext_resource type="FontFile" uid="uid://bu67bm0jdlfn" path="res://zpix.ttf" id="2_7vrkn"]
+[ext_resource type="Shader" uid="uid://r31lx4ngk7hw" path="res://main_menu.gdshader" id="3_fu7sn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fu7sn"]
+shader = ExtResource("3_fu7sn")
+
+[node name="MainMenu" type="Control" unique_id=1624170401]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jix8l")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1405120459]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_06t4h")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="DimMask" type="ColorRect" parent="Background" unique_id=1537305112]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.64705884)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1879307180]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1413110069]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1135919902]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("2_7vrkn")
+text = "PROJECT: MEMORY.LOG
+_SYSTEM_OVERRIDE_"
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1632646534]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.54509807, 0.54509807, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_7vrkn")
+text = "> 运行 [清理协议.exe]"
+flat = true
+alignment = 0
+
+[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1270104991]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.54509807, 0.54509807, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_7vrkn")
+text = "> 挂载 [备份扇区.dat]"
+flat = true
+alignment = 0
+
+[node name="Button3" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1526372284]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.54509807, 0.54509807, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_7vrkn")
+text = "> 调试 [系统参数.ini]"
+flat = true
+alignment = 0
+
+[node name="Button4" type="Button" parent="MarginContainer/VBoxContainer" unique_id=574689630]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.54509807, 0.54509807, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_7vrkn")
+text = "> 强制 [切断电源.cmd]"
+flat = true
+alignment = 0
+
+[node name="CRTEffect" type="ColorRect" parent="." unique_id=621659826]
+material = SubResource("ShaderMaterial_fu7sn")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

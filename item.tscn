@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c0ygo0qkojjhj"]
+
+[ext_resource type="Script" uid="uid://bskr47wppnlpa" path="res://item.gd" id="1_tnite"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tnite"]
+size = Vector2(10, 10)
+
+[node name="item" type="Area2D" unique_id=1706453220]
+script = ExtResource("1_tnite")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1810619199]
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=652808544]
+shape = SubResource("RectangleShape2D_tnite")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cfvqi544p0a0p"]
+
+[ext_resource type="Texture2D" uid="uid://be531lgju3no2" path="res://pacman_wall.tres" id="1_m82k6"]
+[ext_resource type="PackedScene" uid="uid://dirkl5361v122" path="res://player_pacman.tscn" id="2_5dpol"]
+[ext_resource type="Script" uid="uid://cchcjpckerlb6" path="res://player_pacman.gd" id="3_qugiw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m82k6"]
+size = Vector2(12, 12)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_le433"]
+texture = ExtResource("1_m82k6")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+
+[sub_resource type="TileSet" id="TileSet_2tadr"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_le433")
+
+[node name="PacManLevel" type="Node2D" unique_id=803271557]
+
+[node name="PlayerPacman" parent="." unique_id=874718955 instance=ExtResource("2_5dpol")]
+script = ExtResource("3_qugiw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="PlayerPacman" unique_id=926822998]
+shape = SubResource("RectangleShape2D_m82k6")
+
+[node name="NeonMaze" type="TileMapLayer" parent="." unique_id=639346802]
+tile_map_data = PackedByteArray(0, 0, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0)
+tile_set = SubResource("TileSet_2tadr")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1120256175]
+z_index = -10
+offset_right = 340.0
+offset_bottom = 240.0
+color = Color(0.00079539674, 0.0006696359, 0.0005873716, 1)

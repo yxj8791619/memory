@@ -1,0 +1,36 @@
+[gd_resource type="TileSet" format=3 uid="uid://mxl7elujex4b"]
+
+[ext_resource type="Texture2D" uid="uid://bp1eahlnabla1" path="res://assets/images/wall/wall_1_0.jpg" id="1_icbku"]
+[ext_resource type="Texture2D" uid="uid://cef4asmw2l8w4" path="res://assets/images/wall/wall_2_0.jpg" id="2_hpy0s"]
+[ext_resource type="Texture2D" uid="uid://b0wj57jy60vdk" path="res://assets/images/wall/wall_3_0.jpg" id="3_3ckf4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hpy0s"]
+texture = ExtResource("2_hpy0s")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_icbku"]
+texture = ExtResource("1_icbku")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+0:0/0/custom_data_0 = true
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3ckf4"]
+texture = ExtResource("3_3ckf4")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+0:0/0/custom_data_1 = true
+
+[resource]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 1
+custom_data_layer_0/name = "is_brick"
+custom_data_layer_0/type = 1
+custom_data_layer_1/name = "is_anti_dash"
+custom_data_layer_1/type = 1
+sources/2 = SubResource("TileSetAtlasSource_hpy0s")
+sources/3 = SubResource("TileSetAtlasSource_icbku")
+sources/4 = SubResource("TileSetAtlasSource_3ckf4")

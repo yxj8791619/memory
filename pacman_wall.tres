@@ -1,0 +1,10 @@
+[gd_resource type="GradientTexture2D" format=3 uid="uid://be531lgju3no2"]
+
+[sub_resource type="Gradient" id="Gradient_mk7nu"]
+offsets = PackedFloat32Array(0.5829384)
+colors = PackedColorArray(0.13762757, 0.32763004, 0.771825, 1)
+
+[resource]
+gradient = SubResource("Gradient_mk7nu")
+width = 8
+height = 8
