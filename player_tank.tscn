@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://b8wht5d0alljh"]
 
 [ext_resource type="Script" uid="uid://b26hp26jwxvrw" path="res://player_tank.gd" id="1_kg2mx"]
-[ext_resource type="Texture2D" uid="uid://cnv4eg5tx434j" path="res://player_tank_1.png" id="2_ttduk"]
+[ext_resource type="Texture2D" uid="uid://cyrxgk5j2bd4x" path="res://assets/images/player_tank_1.png" id="2_ttduk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ttduk"]
+radius = 6.5
 
 [node name="PlayerTank" type="CharacterBody2D" unique_id=704796926]
 script = ExtResource("1_kg2mx")
@@ -13,5 +16,5 @@ position = Vector2(1.9073486e-06, 9.536743e-07)
 scale = Vector2(0.060464744, 0.052143764)
 texture = ExtResource("2_ttduk")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2022706426]
-polygon = PackedVector2Array(-4, -7, -7, -4, -7, 4, -4, 7, 4, 7, 7, 4, 7, -4, 4, -7)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1885972345]
+shape = SubResource("CircleShape2D_ttduk")

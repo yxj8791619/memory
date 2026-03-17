@@ -139,8 +139,38 @@ func load_level(level_scene: PackedScene):
 	# 4. 插入新卡带
 	if level_scene != null:
 		current_level_node = level_scene.instantiate()
+
+		# ==========================================
+		# 【新增】：如果是坦克关卡，专属注入坦克背景图
+		# ==========================================
+		if level_scene in tank_rooms:
+			var bg_rect := TextureRect.new()
+			bg_rect.name = "TankLevelBackground"
+			var bg_tex: Texture2D = null
+			if ResourceLoader.exists("res://assets/images/ui/tankLevelBackground.webp"):
+				bg_tex = load("res://assets/images/ui/tankLevelBackground.webp")
+			bg_rect.texture = bg_tex
+			bg_rect.stretch_mode = TextureRect.STRETCH_TILE
+			
+			# 【关键修复 1】：必须在代码里强制开启材质的重复（Repeat），否则无法平铺，只会画在屏幕外！
+			bg_rect.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED 
+			
+			bg_rect.size = Vector2(2000, 2000)
+			bg_rect.position = Vector2(-500, -500)
+			bg_rect.z_index = -100 # 强制在迷宫的最底层
+			bg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+			current_level_node.add_child(bg_rect)
+			current_level_node.move_child(bg_rect, 0) # 确保是场景树的第一个节点
+			
+			# 【关键修复 2】：动态销毁场景原本自带的灰色 ColorRect，防止它遮挡 -100 层级的背景图！
+			var old_bg = current_level_node.get_node_or_null("ColorRect")
+			if old_bg:
+				old_bg.queue_free()
+		# ==========================================
+
 		add_child(current_level_node)
-		move_child(current_level_node, 0) 
+		move_child(current_level_node, 0)
 		print("【系统】新关卡加载完毕！物理空间已重置。")
 
 	# 5. 解锁

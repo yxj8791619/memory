@@ -19,8 +19,8 @@ config/icon="res://icon.svg"
 
 Global="*uid://cp5q1fh53a26j"
 EffectManager="*res://effect_manager.gd"
-StoryTerminal="*res://story_terminal.gd"
 AudioManager="*res://audio_manager.gd"
+StoryTerminal="*res://story_terminal.tscn"
 
 [display]
 

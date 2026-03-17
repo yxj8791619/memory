@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://kpumtsy6d8mh"]
+
+[ext_resource type="Texture2D" uid="uid://c0hv7o3w5sy2j" path="res://assets/images/ui/story_terminal.png" id="1_o6fwg"]
+[ext_resource type="Script" uid="uid://y3mtswdxs05y" path="res://story_terminal.gd" id="1_ucovr"]
+[ext_resource type="FontFile" uid="uid://bu67bm0jdlfn" path="res://zpix.ttf" id="2_56vwg"]
+[ext_resource type="Texture2D" uid="uid://fktjwrutbsm8" path="res://assets/images/ui/UIFrameBackground.webp" id="3_ttqcp"]
+
+[node name="StoryTerminal" type="CanvasLayer" unique_id=768194522]
+script = ExtResource("1_ucovr")
+
+[node name="MainControl" type="Control" parent="." unique_id=746885288]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="MainControl" unique_id=649093619]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="DialogFrame" type="NinePatchRect" parent="MainControl" unique_id=595253530]
+layout_mode = 0
+offset_left = -11.0
+offset_top = 137.0
+offset_right = 349.0
+offset_bottom = 245.0
+texture = ExtResource("1_o6fwg")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="MainControl/DialogFrame" unique_id=428056286]
+modulate = Color(1, 1, 1, 0.25490198)
+layout_mode = 0
+offset_left = 35.0
+offset_top = 16.0
+offset_right = 330.0
+offset_bottom = 90.0
+texture = ExtResource("3_ttqcp")
+expand_mode = 1
+
+[node name="NameLabel" type="Label" parent="MainControl/DialogFrame" unique_id=60152052]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 21.0
+offset_right = 105.0
+offset_bottom = 42.0
+theme_override_fonts/font = ExtResource("2_56vwg")
+theme_override_font_sizes/font_size = 14
+
+[node name="TextBody" type="RichTextLabel" parent="MainControl/DialogFrame" unique_id=2116217559]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 40.0
+offset_right = 310.0
+offset_bottom = 86.0
+theme_override_fonts/normal_font = ExtResource("2_56vwg")
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="Timer" type="Timer" parent="." unique_id=1236466380]
